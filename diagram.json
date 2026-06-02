@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "author": "Milena Soares Vieira",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -80,
+      "left": -160,
+      "attrs": { "pin": "4" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -60,
+      "left": -100,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "mq135",
+      "top": 80,
+      "left": -160,
+      "attrs": { "label": "MQ-135 (simul.)", "value": "0.5" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": 0,
+      "left": 200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -40,
+      "left": 340,
+      "attrs": { "color": "red", "label": "Ventilação" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 20,
+      "left": 320,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX",  "$serialMonitor:RX", "", [] ],
+    [ "esp:RX",  "$serialMonitor:TX", "", [] ],
+
+    [ "dht1:VCC",  "esp:3V3",  "red",    [] ],
+    [ "dht1:GND",  "esp:GND",  "black",  [] ],
+    [ "dht1:SDA",  "esp:4",    "green",  [] ],
+    [ "dht1:SDA",  "r1:1",     "green",  [] ],
+    [ "r1:2",      "esp:3V3",  "orange", [] ],
+
+    [ "mq135:GND",  "esp:GND",  "black",  [] ],
+    [ "mq135:VCC",  "esp:VIN",  "red",    [] ],
+    [ "mq135:SIG",  "esp:34",   "yellow", [] ],
+
+    [ "relay1:VCC",  "esp:3V3", "red",   [] ],
+    [ "relay1:GND",  "esp:GND", "black", [] ],
+    [ "relay1:IN1",  "esp:26",  "blue",  [] ],
+
+    [ "relay1:NC",   "esp:GND", "black", [] ],
+    [ "relay1:COM",  "r2:1",    "brown", [] ],
+    [ "r2:2",        "led1:A",  "brown", [] ],
+    [ "led1:K",      "esp:GND", "black", [] ]
+  ],
+  "dependencies": {}
+}
