@@ -321,10 +321,6 @@ Para observar as mensagens publicadas pelo ESP32, utilize um cliente MQTT:
 ├── sketch.ino             ← Firmware do ESP32
 ├── diagram.json           ← Esquema do circuito (Wokwi)
 ├── libraries.txt          ← Lista de bibliotecas Arduino
-├── docs/
-│   ├── artigo.pdf         ← Artigo acadêmico completo
-│   └── fluxograma.png     ← Diagrama de operação
-└── LICENSE                ← Licença do projeto
 ```
 
 ---
@@ -343,20 +339,6 @@ Foram realizadas quatro rodadas de medições para cada componente, conforme apr
 
 Os tempos obtidos confirmam que a arquitetura é **compatível com requisitos de tempo real** para gestão de infraestrutura urbana.
 
-### Vídeo de demonstração
-
-🎥 Disponível em: *[link a inserir]*
-
-### Artigo acadêmico
-
-📄 O artigo completo descrevendo a fundamentação teórica, metodologia e resultados está disponível em `docs/artigo.pdf`.
-
----
-
-## 9. Licença
-
-Este projeto é distribuído sob a licença MIT — veja o arquivo `LICENSE` para mais detalhes.
-
 ---
 
 ## 📧 Contato
@@ -364,9 +346,3 @@ Este projeto é distribuído sob a licença MIT — veja o arquivo `LICENSE` par
 **Milena Soares Vieira**
 Faculdade de Computação e Informática – Universidade Presbiteriana Mackenzie
 📧 milena.vieira@mackenzista.com.br
-
----
-
-## 🙏 Agradecimentos
-
-Ao **Prof. Dr. Leandro Carlos Fernandes** pela orientação, e à comunidade open-source pelas ferramentas que tornaram este projeto possível: Wokwi, HiveMQ, Arduino e os mantenedores das bibliotecas utilizadas.
